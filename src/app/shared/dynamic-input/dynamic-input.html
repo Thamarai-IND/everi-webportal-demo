@@ -1,0 +1,63 @@
+<div class="input-wrapper">
+  @if (label) {
+    <label>{{ label }}</label>
+  }
+
+  @switch (type) {
+    @case ('textarea') {
+      <textarea
+        [value]="value"
+        [placeholder]="placeholder"
+        [disabled]="disabled"
+        (input)="handleChange($event)"
+        [class.invalid]="formControl.invalid && formControl.touched"
+        rows="4"
+        [formControl]="formControl"
+      ></textarea>
+    }
+    @case ('select') {
+      <select
+        [value]="value"
+        [disabled]="disabled"
+        (change)="handleChange($event)"
+        [class.invalid]="formControl.invalid && formControl.touched"
+        [formControl]="formControl"
+      >
+        @for (opt of options ?? []; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+        }
+      </select>
+    }
+    @case ('radio') {
+      <div class="radio-group">
+        @for (opt of options ?? []; track opt.value) {
+          <label>
+            <input
+              type="radio"
+              name="{{ label }}"
+              [value]="opt.value"
+              [disabled]="disabled"
+              [class.invalid]="formControl.invalid && formControl.touched"
+              [formControl]="formControl"
+            />
+            {{ opt.label }}
+          </label>
+        }
+      </div>
+    }
+    @default {
+      <input
+        [type]="type"
+        [value]="value"
+        [placeholder]="placeholder"
+        [disabled]="disabled"
+        (input)="handleChange($event)"
+        [class.invalid]="formControl.invalid && formControl.touched"
+        [formControl]="formControl"
+      />
+    }
+  }
+  @if (formControl.invalid && formControl.touched) {
+    <div class="error-message">{{ getErrorMessage() }}</div>
+  }
+</div>
